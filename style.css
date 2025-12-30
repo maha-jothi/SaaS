@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Chat UI</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  background:#0f172a;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+/* Main Chat */
+.chat-app{
+  width:380px;
+  height:620px;
+  background:#020617;
+  border-radius:18px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Header */
+.chat-header{
+  padding:15px;
+  background:#1e293b;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.profile{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#6366f1,#ec4899);
+}
+
+.user-info{
+  color:white;
+}
+.user-info small{
+  color:#94a3b8;
+}
+
+/* Chat Area */
+.chat-body{
+  flex:1;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  overflow-y:auto;
+}
+
+/* Message Bubble */
+.msg{
+  max-width:75%;
+  padding:10px 14px;
+  border-radius:14px;
+  font-size:14px;
+  line-height:1.4;
+}
+
+/* Incoming */
+.in{
+  background:#1e293b;
+  color:white;
+  align-self:flex-start;
+  border-bottom-left-radius:4px;
+}
+
+/* Outgoing */
+.out{
+  background:linear-gradient(135deg,#6366f1,#3b82f6);
+  color:white;
+  align-self:flex-end;
+  border-bottom-right-radius:4px;
+}
+
+/* Footer */
+.chat-footer{
+  padding:10px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:#020617;
+  border-top:1px solid #1e293b;
+}
+
+.chat-footer input{
+  flex:1;
+  padding:10px 14px;
+  border-radius:20px;
+  border:none;
+  outline:none;
+  background:#1e293b;
+  color:white;
+}
+
+.chat-footer button{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:none;
+  background:#6366f1;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* Mobile */
+@media(max-width:480px){
+  .chat-app{
+    width:100%;
+    height:100vh;
+    border-radius:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-app">
+
+  <!-- Header -->
+  <div class="chat-header">
+    <div class="profile"></div>
+    <div class="user-info">
+      <strong>john_doe</strong><br>
+      <small>Active now</small>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-body">
+    <div class="msg in">Hey 👋</div>
+    <div class="msg out">Hi! What's up?</div>
+    <div class="msg in">Just checking this new chat UI 😄</div>
+    <div class="msg out">Looks clean 🔥</div>
+  </div>
+
+  <!-- Input -->
+  <div class="chat-footer">
+    <input type="text" placeholder="Message...">
+    <button>➤</button>
+  </div>
+
+</div>
+
+</body>
+</html>
